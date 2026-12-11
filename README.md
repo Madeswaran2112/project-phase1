@@ -1,211 +1,339 @@
-# 🛡️ Graph-Based Learning for Real-Time Lateral Movement Detection in Enterprise Networks Using NetFlow Telemetry
+# Lateral Movement Detection with Graph Convolutional Networks
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C.svg)](https://pytorch.org/)
-[![PyTorch Geometric](https://img.shields.io/badge/PyG-Graph%20Learning-3C2179.svg)](https://pytorch-geometric.readthedocs.io/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-SOC%20Dashboard-FF4B4B.svg)](https://streamlit.io/)
+A leakage-free, graph-based Network Intrusion Detection System (NIDS) that models NetFlow traffic as sliding-window host graphs and uses an edge-classifying GCN to detect multi-hop lateral movement. The project ships with a reproducible CLI training/evaluation pipeline, a built-in synthetic enterprise testbed, and a Streamlit SOC dashboard.
 
-> **Paper:** *Graph Based Learning for Real Time Lateral Movement Detection in Enterprise Networks Using NetFlow Telemetry*  
-> **Authors:** P. Sundaravadivel\*, G. Abinaya, S. Harisha, M. Madeswaran, V. Guru Raghav Ponjeevith  
-> **Affiliation:** Saveetha Engineering College, Chennai, Tamil Nadu, India — 602105  
-> **Corresponding Author:** P. Sundaravadivel (`sundaravadivelp641@gmail.com`)
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+![PyTorch Geometric](https://img.shields.io/badge/PyTorch-Geometric-red)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.61-ff4b4b)
+![Task](https://img.shields.io/badge/Task-Edge%20Classification-green)
 
 ---
 
-## 📌 Overview
+## Table of Contents
 
-Enterprise intrusions rarely compromise high-value assets in a single hop. After initial access, adversaries rely on **living-off-the-land lateral movement (MITRE ATT&CK TA0008)**—reusing legitimate administrative channels such as **SMB (445)**, **WMI/RPC (135)**, **RDP (3389)**, **WinRM (5985/5986)**, and **SSH (22)** to pivot across hosts. Treating each NetFlow record independently discards the multi-hop topology, temporal ordering, and host-role context that separate coordinated pivoting from routine administration.
-
-This repository provides the full, production-style Python implementation and interactive **Zero-Trust AI SOC Dashboard** for our paper:
-1. **`lateral_movement_gcn_advanced.py`**: End-to-end training, chronological leakage-free evaluation, 10-seed statistical benchmarking (with Wilcoxon signed-rank tests), component & window ablations, leave-one-attack-type-out (LOAO) generalisation, CPU latency/memory scalability profiling, problem-space adversarial evasion & augmentation, concept-drift detection (`D1`/`D2`) with SOC-verdict retraining, and multi-hop incident aggregation with explanations.
-2. **`app.py`**: Dark-themed 6-tab **Streamlit SOC Dashboard** wired directly to `lateral_movement_gcn_advanced.py` and trained `gcn_lateral_movement_checkpoint.pt` checkpoints, featuring bounded-memory **chunked CSV streaming (`PyArrow` / `Pandas`)** for NetFlow files up to **6 GB**.
+1. [Overview](#overview)
+2. [Dataset](#dataset)
+3. [Architecture](#architecture)
+4. [Project Structure](#project-structure)
+5. [Installation](#installation)
+6. [Usage](#usage)
+7. [Streamlit Dashboard](#streamlit-dashboard)
+8. [Results](#results)
+9. [Studies Included](#studies-included)
+10. [Known Limitations](#known-limitations)
+11. [Troubleshooting](#troubleshooting)
+12. [Citation](#citation)
+13. [Author](#author)
 
 ---
 
-## 🏗️ System Architecture
+## Overview
+
+Traditional flow-level classifiers treat every NetFlow record independently. Lateral movement, however, is a *relational* behaviour: an attacker hops from host to host, leaving a chain of connections that only makes sense when viewed as a graph. This project:
+
+- Builds **time-ordered sliding-window host graphs** from NetFlow records.
+- Classifies every **edge (flow)** as benign or malicious using a two-layer GCN encoder plus an edge head.
+- Prevents **temporal leakage** through chronological splits with a boundary buffer and strictly causal trailing-history features.
+- Benchmarks against Random Forest, gradient boosting, a graph-free MLP, GAT, and E-GraphSAGE over **10 seeds with paired Wilcoxon tests**.
+- Reports operational metrics SOC teams care about: **false alerts per hour**, alert-budget thresholds, drift, and retraining.
+- Produces **explained incidents** with top deviating features and normalised GCN neighbour weights.
+
+---
+
+## Dataset
+
+### NF-UNSW-NB15-v3 (primary real-world benchmark)
+
+NF-UNSW-NB15-v3 is the NetFlow version of UNSW-NB15, enriched with temporal features such as `FLOW_START_MILLISECONDS`, and labelled by attack category.
+
+| Resource | Link |
+|---|---|
+| **Download page (all NetFlow v3 datasets)** | https://staff.itee.uq.edu.au/marius/NIDS_datasets |
+| Dataset record and DOI | https://doi.org/10.48610/6e0eda1 |
+| Dataset record (Research Data Australia) | https://researchdata.edu.au/nf-unsw-nb15-v3/3485172 |
+| Dataset paper (arXiv) | https://arxiv.org/abs/2503.04404 |
+| Original UNSW-NB15 project page | https://research.unsw.edu.au/projects/unsw-nb15-dataset |
+
+**How to get it**
+
+1. Open the download page above and find the **NF-UNSW-NB15-v3** section.
+2. Click the download link, then extract the archive.
+3. Place the extracted `NF-UNSW-NB15-v3.csv` somewhere accessible (for example `dataset1/`).
+
+> The extracted `NF-UNSW-NB15-v3.csv` used in this project is about 550.6 MB. Other v3 datasets from the same page (for example NF-ToN-IoT-v3, NF-BoT-IoT-v3, NF-CSE-CIC-IDS2018-v3) are several GB each.
+
+**Note on the Features file:** the archive may also contain `*Features*` schema files. The loader skips these automatically.
+
+### Synthetic Enterprise Testbed (built in)
+
+Because NF-UNSW-NB15-v3 contains generic intrusion classes (Exploits, Fuzzers, Generic, Reconnaissance, Shellcode) and **no multi-hop chains** (`max_chain_depth = 0`), the script includes a generator for a synthetic enterprise network covering true lateral-movement scenarios. Enable it with `--synthetic`.
+
+| Scenario | Description |
+|---|---|
+| S1 | SMB single-hop |
+| S2 | Multi-hop movement chain |
+| S3 | Credential/admin-port pivoting |
+| S4 | Low-and-slow movement |
+| S5 | Fan-out scan |
+
+The generated testbed contains 7,332 flows, of which 1.80% are malicious.
+
+---
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    A["NetFlow Telemetry Stream<br/>(CSV / ZIP / Synthetic S1–S5)"] --> B["Chronological 60/20/20 Split<br/>+ Boundary Exclusion Buffer (Δ = 60 s)"]
-    B --> C["Overlapping Sliding Windows<br/>(Δ = 60 s, Stride s = 10 s)"]
-    C --> D["Vectorized Graph & Causal Features<br/>11 Edge Feats + 14 Node Feats + DP Chain Depth"]
-    D --> E["Train-Only StandardScaler<br/>(Zero Look-Ahead Leakage)"]
-    E --> F["2-Layer GCN Encoder<br/>+ Optional Residual Self-Path"]
-    F --> G["Directed Edge Head<br/>MLP([z_u || z_v || x_f])"]
-    G --> H["Validation Calibration<br/>(F1-Max & Alert-Budget Thresholds)"]
-    H --> I["Incident Merging & Explanations<br/>(Feature Z-Deviations + GCN Neighbor Weights)"]
-    I --> J["6-Tab Dark SOC Dashboard (app.py)<br/>& Checkpoint / CSV / JSON / PNG Artifacts"]
+    A[NetFlow CSV / ZIP / Synthetic] --> B[Schema auto-detection and normalisation]
+    B --> C[Chronological 60/20/20 split + 60 s buffer]
+    C --> D[Sliding-window graph snapshots]
+    D --> E[Edge features x11 + Node features x14]
+    E --> F[StandardScaler fit on train only]
+    F --> G[2-layer GCNConv encoder]
+    G --> H[Edge head on z_u, z_v, x_f]
+    H --> I[Dual threshold calibration]
+    I --> J[Alerts, incidents, reports]
 ```
+
+### Ingestion and schema detection
+
+`discover_netflow_source` and `load_and_normalize_netflow` auto-detect extracted NetFlow CSVs, stream directly from `.zip` archives, or generate the synthetic testbed. They normalise `IPV4_SRC_ADDR`, `IPV4_DST_ADDR`, `L4_DST_PORT`, `PROTOCOL`, `IN/OUT_BYTES`, `IN/OUT_PKTS`, `TCP_FLAGS`, `FLOW_DURATION_MILLISECONDS`, `FLOW_START_MILLISECONDS`, `Label` and `Attack`, strip infinities and overflows, and sort chronologically.
+
+### Leakage-free splits and graphs
+
+`compute_chronological_boundaries` and `build_sliding_window_snapshots` implement:
+
+- Chronological **60/20/20** split by timestamp quantiles.
+- A boundary exclusion buffer of **Δ = 60 s**, so no window straddles two splits.
+- Fully vectorised graph construction (no `iterrows` loops).
+- Log-weighted adjacency: `A_uv = log(1 + count(u → v))`.
+- Strictly causal trailing history (`first_seen < window_start`), so overlapping window copies never leak into `is_new_pair`, `novelty`, or `cold_start`.
+
+### Features
+
+**11 edge features:** `proto_tcp`, `admin_port`, `log_duration`, `log_in_bytes`, `log_out_bytes`, `log_in_pkts`, `log_out_pkts`, `n_tcp_flags`, `log_pkt_size`, `log_rate`, `is_new_pair`
+
+**14 node features:** `log_in_deg`, `log_out_deg`, `log_fanout`, `log_admin_out`, `log_bytes_mean`, `log_bytes_var`, `fail_ratio`, `novelty`, `cold_start`, time-ordered DP `chain_depth`, and training-fitted role one-hots (`role_ws`, `role_srv`, `role_dc`, `role_ext`)
+
+`StandardScaler` is fit on **training windows only**.
+
+### Model, training and calibration
+
+`NetFlowEdgeGCN`, `train_neural_model` and `calibrate_thresholds`:
+
+- Two-layer `GCNConv` encoder.
+- Edge head on `[z_u ‖ z_v ‖ x_f]`.
+- Optional residual self-feature projection (`use_residual_self=True`, disable with `--no-residual-self`).
+- Class-weighted cross-entropy, or focal loss via `--loss focal`.
+- Adam (`lr=2e-3`, `weight_decay=5e-4`), gradient clipping at 2.0, early stopping on validation malicious F1.
+- Dual **validation-only** thresholds: F1-maximising (`theta_f1`) and alert-budget based (`theta_budget`).
+
+### Baselines
+
+Random Forest, XGBoost (falls back to `HistGradientBoostingClassifier` if `xgboost` is not installed), information-matched Graph-Free MLP (`[x_u ‖ x_v ‖ x_f]`), GAT, and E-GraphSAGE.
 
 ---
 
-## 📂 Repository Structure
+## Project Structure
 
-```text
+```
 Main/
+├── lateral_movement_gcn_advanced.py   # CLI: training, benchmarks, studies, reports
+├── app.py                             # Streamlit SOC dashboard
 ├── .streamlit/
-│   └── config.toml                    # Dark SOC theme & maxUploadSize = 6000 MB
-├── .gitignore                         # Excludes caches, PyVis lib/, logs, and raw multi-GB archives
-├── requirements.txt                   # Python dependencies
-├── README.md                          # Project documentation (this file)
-├── app.py                             # 6-tab Streamlit SOC Dashboard with 6 GB chunked streaming
-├── lateral_movement_gcn_advanced.py   # Full CLI training, benchmark, ablation, evasion & drift suite
-├── EdgeLvlGCNClassifier.py            # Earlier standalone edge-level GCN prototype
-├── GCNtraining2.py                    # Earlier node-level GCN prototype
-├── RandomForestOnNetflow.py           # Earlier Random Forest flow baseline
-├── outputs_unsw_subset/               # Verified 10-seed results on NF-UNSW-NB15-v3 (20k flows)
+│   └── config.toml                    # Upload limit and theme
+├── outputs_unsw_subset/               # Real NetFlow subset results
+│   ├── README.md
+│   ├── summary_report.json
 │   ├── gcn_lateral_movement_checkpoint.pt
-│   ├── model_comparison_summary.csv
-│   ├── wilcoxon_tests.csv
-│   ├── ablations.csv
-│   ├── loao_generalization.csv
-│   ├── adversarial_robustness.csv
-│   ├── drift_simulation.csv
-│   ├── scalability_benchmark.csv
-│   ├── incidents_explained.json
-│   └── *.png / summary_report.json
-└── outputs_synthetic_testbed/         # Verified 10-seed results on Synthetic Enterprise Testbed (S1–S5)
-    ├── gcn_lateral_movement_checkpoint.pt
-    ├── ...
+│   ├── pr_curve.png
+│   ├── confusion_matrix.png
+│   ├── model_comparison.png
+│   └── latency_scaling.png
+└── outputs_synthetic_testbed/         # Synthetic multi-hop results
+    ├── README.md
+    ├── incidents_explained.json
+    └── gcn_lateral_movement_checkpoint.pt
 ```
+
+Study results are also written as CSV files such as `ablations.csv`, `loao_generalization.csv`, `adversarial_robustness.csv`, `drift_simulation.csv` and `scalability_benchmark.csv`.
 
 ---
 
-## 📊 Datasets & Links
+## Installation
 
-This framework was evaluated across public standardized NetFlow / intrusion-detection corpora and a controlled multi-hop enterprise testbed:
+```powershell
+cd "d:\Document\Studies\Project Phase 1\Project\Main"
 
-| Dataset | Description & Role | Official Link |
-| :--- | :--- | :--- |
-| **CSE-CIC-IDS2018** *(Paper Data Availability)* | Public Kaggle CSV distribution (CC BY 4.0, 10 daily files, 844,710 cleaned flows used in the manuscript's dataset-suitability and distribution-shift analysis). | [Kaggle: CSE-CIC-IDS2018 CSV (`solarmainframe/ids-intrusion-csv`)](https://www.kaggle.com/datasets/solarmainframe/ids-intrusion-csv) |
-| **UQ NetFlow v3 / v2 Datasets** *(Local Benchmark Suite)* | Standardized NetFlow-format NIDS corpora (`NF-UNSW-NB15-v3`, `NF-ToN-IoT-v3`, `NF-CICIDS2018-v3`, `NF-BoT-IoT-v3`, plus v2 editions) by Sarhan, Layeghy, Luay, Moustafa & Portmann (University of Queensland). | [UQ NIDS Datasets Portal](https://staff.itee.uq.edu.au/marius/NIDS_datasets/) · [NF-UNSW-NB15-v3 Record (`UQ:6f74a0c`)](https://espace.library.uq.edu.au/view/UQ:6f74a0c) · [Direct `NF-UNSW-NB15-v3.csv` (UQ RDM)](https://rdm.uq.edu.au/files/abd2f5d8-e268-4ff0-84fb-f2f7b3ca3e8f) |
-| **Standardized NetFlow Feature Paper** | Feature schema standardization (`43` v2 features / `53+` v3 extended temporal features). | [Mobile Netw. Appl. 2022 (`DOI: 10.1007/s11036-021-01843-0`)](https://doi.org/10.1007/s11036-021-01843-0) |
-| **Synthetic Enterprise Testbed** *(Built-in `--synthetic`)* | Controlled 18-internal-host + 24-external-peer topology over 6 simulated hours (`7,332` flows, `1.80%` malicious) implementing 5 MITRE ATT&CK lateral-movement scenarios (`S1` SMB single-hop, `S2` multi-hop chain to DC, `S3` credential reuse, `S4` low-and-slow pivoting, `S5` fan-out scan + hops). | Generated directly via `lateral_movement_gcn_advanced.py --synthetic` |
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 
-> **Important Note on Public Benchmarks:** As documented in the manuscript (Section 8.14), generic flow corpora such as CSE-CIC-IDS2018 and `NF-UNSW-NB15-v3` label attack categories (e.g., *Exploits*, *Fuzzers*, *Bot*, *Reconnaissance*) rather than multi-hop internal lateral-movement chains (`chain_depth = 0`), and 9 of 10 CSE-CIC-IDS2018 Kaggle CSVs omit host IP endpoints. Both real NetFlow streams and the `--synthetic` multi-hop testbed are therefore evaluated and reported side by side.
+pip install torch torch-geometric
+pip install numpy pandas scikit-learn scipy matplotlib plotly pyarrow streamlit
+
+# Optional: native XGBoost instead of the HistGradientBoosting fallback
+pip install xgboost
+```
+
+> Install PyTorch and PyTorch Geometric using the wheel that matches your Python and CUDA/CPU setup. See the official PyTorch and PyG installation guides if the plain `pip` commands fail.
 
 ---
 
-## ⚙️ Feature Engineering & Model Details
+## Usage
 
-### Edge (Flow) Features (`11` features, log-scaled)
-| Feature | Definition |
-| :--- | :--- |
-| `proto_tcp` | `1` if `PROTOCOL == 6` (TCP), else `0` |
-| `admin_port` | `1` if `L4_DST_PORT` $\in \{22, 135, 445, 3389, 5985, 5986\}$ |
-| `log_duration` | $\log(1 + \text{duration\_s})$ |
-| `log_in_bytes`, `log_out_bytes` | $\log(1 + \text{in\_bytes})$, $\log(1 + \text{out\_bytes})$ |
-| `log_in_pkts`, `log_out_pkts` | $\log(1 + \text{in\_pkts})$, $\log(1 + \text{out\_pkts})$ |
-| `n_tcp_flags` | Popcount of cumulative `TCP_FLAGS` bits |
-| `log_pkt_size` | $\log(1 + (\text{in\_bytes} + \text{out\_bytes}) / \max(\text{in\_pkts} + \text{out\_pkts}, 1))$ |
-| `log_rate` | $\log(1 + (\text{in\_bytes} + \text{out\_bytes}) / \max(\text{duration\_s}, 0.05))$ |
-| `is_new_pair` | `1` if `(src, dst, dst_port)` was **not** observed strictly before `window_start` |
+### 1. Real NetFlow subset (UNSW-NB15-v3)
 
-### Node (Host) Features (`14` features)
-| Feature | Definition |
-| :--- | :--- |
-| `log_in_deg`, `log_out_deg` | $\log(1 + \text{window incoming / outgoing flow count})$ |
-| `log_fanout` | $\log(1 + \text{distinct destination hosts contacted in window})$ |
-| `log_admin_out` | $\log(1 + \text{outgoing flows on administrative ports})$ |
-| `log_bytes_mean`, `log_bytes_var` | $\log(1 + \text{mean / variance of incident bytes})$ |
-| `fail_ratio` | Fraction of incident flows with TCP `RST` (`flags & 0x04`) or `duration < 0.5 s` |
-| `novelty` | Fraction of current-window peers unseen before `window_start` |
-| `cold_start` | `1` if host appeared in `< 3` prior windows before `window_start` |
-| `chain_depth` | Longest time-respecting administrative path ending at host inside the window (single-pass DP: $\text{depth}[v] \leftarrow \max(\text{depth}[v], \text{depth}[u] + 1)$) |
-| `role_ws`, `role_srv`, `role_dc`, `role_ext` | Training-fitted one-hot host role (workstation, server, domain controller, external aggregate) |
+```powershell
+python lateral_movement_gcn_advanced.py --nrows 20000
+```
 
-### Training & Calibration Protocol
-* **Zero Leakage:** Chronological `60% / 20% / 20%` split by flow-timestamp quantiles with a `60 s` exclusion buffer across split boundaries; `StandardScaler` and host role inference fitted on training traffic only.
-* **Architecture:** 2-layer `GCNConv` over collapsed weighted adjacency $A_{uv} = \log(1 + \text{count}(u \to v))$, optional residual self-feature projection (`use_residual_self=True`), and a 2-hidden-layer directed edge MLP head on $[z_u \parallel z_v \parallel x_f]$.
-* **Optimization:** Class-weighted cross-entropy (or `--loss focal`), Adam (`lr=2e-3`, `weight_decay=5e-4`), gradient-norm clipping at `2.0`, early stopping on validation malicious F1.
-* **Calibration:** Validation-only sweeps select both an **F1-maximising cutoff** (`theta_f1`) and an **alert-budget cutoff** (`theta_budget`) targeting configurable benign false alerts per hour.
+### 2. Synthetic multi-hop lateral-movement testbed
+
+```powershell
+python lateral_movement_gcn_advanced.py --synthetic
+```
+
+### 3. Useful options
+
+| Flag | Purpose |
+|---|---|
+| `--nrows N` | Load only the first N flows of the dataset |
+| `--synthetic` | Use the built-in enterprise testbed |
+| `--loss focal` | Use focal loss instead of class-weighted cross-entropy |
+| `--no-residual-self` | Disable the residual self-feature path |
+
+Run `python lateral_movement_gcn_advanced.py --help` to see every available argument.
 
 ---
 
-## 🚀 Quick Start
+## Streamlit Dashboard
 
-### 1. Install Dependencies
+The dashboard reads the saved checkpoints and result files and presents them as a multi-tab SOC console.
 
-```powershell
-cd "Main"
-pip install -r requirements.txt
-# Optional: install native xgboost (if omitted, pipeline falls back cleanly to HistGradientBoostingClassifier)
-# pip install xgboost
-```
-
-### 2. Run the Full Training, Benchmark & Analysis Pipeline (CLI)
+### Run
 
 ```powershell
-# Auto-detect local NetFlow CSV or dataset/*.zip and run 10 seeds + all studies
-python lateral_movement_gcn_advanced.py --nrows 20000 --n-seeds 10 --output-dir outputs_unsw_subset
-
-# Explicit CSV path (or zip_path::member.csv)
-python lateral_movement_gcn_advanced.py --csv "../dataset/dataset1/NF-UNSW-NB15-v3.csv" --nrows 50000 --n-seeds 10
-
-# Synthetic multi-hop lateral-movement enterprise testbed (Scenarios S1–S5)
-python lateral_movement_gcn_advanced.py --synthetic --n-seeds 10 --output-dir outputs_synthetic_testbed
-
-# Optional flags: focal loss or disabling residual self-feature path
-python lateral_movement_gcn_advanced.py --synthetic --loss focal --no-residual-self
-```
-
-### 3. Launch the 6-Tab Dark SOC Streamlit Dashboard
-
-Run from inside `Main/` so Streamlit loads `.streamlit/config.toml` (`maxUploadSize = 6000`):
-
-```powershell
-cd "Main"
+cd "d:\Document\Studies\Project Phase 1\Project\Main"
 python -m streamlit run app.py
 ```
 
-> **Large-File Tip (Up to 6 GB):** Streamlit's `st.file_uploader` buffers uploaded bytes in RAM. For multi-GB captures (e.g., `NF-ToN-IoT-v3.csv` at `5.0 GB` or `NF-CICIDS2018-v3.csv` at `4.0 GB`), use **Local File Stream (Chunked — Recommended)** in the sidebar, which streams chunks via `PyArrow` / `Pandas chunksize` with bounded memory and a live progress bar.
+Open http://localhost:8501 in your browser. Run from inside `Main` so Streamlit picks up `.streamlit/config.toml`.
+
+### Large files (up to 6 GB)
+
+Set the upload limit in `.streamlit/config.toml`:
+
+```toml
+[server]
+maxUploadSize = 6000
+```
+
+Streamlit's uploader holds the whole file in memory, so for multi-GB NetFlow files use the **local file path** input in the sidebar instead. It streams the CSV in chunks (pandas `chunksize` or PyArrow) with a progress bar, so the full file is never loaded into RAM. The uploader is best kept as a fallback for smaller files.
+
+### Dashboard capabilities
+
+- Real GCN inference from `gcn_lateral_movement_checkpoint.pt`.
+- 10-seed benchmark with Wilcoxon results.
+- Ablations, LOAO generalisation, adversarial robustness, drift and retraining, and scalability.
+- Explained multi-hop incidents from `incidents_explained.json`.
+- Toggle between the UNSW subset and the synthetic testbed.
+- Downloadable reports.
 
 ---
 
-## 📈 Verified Experimental Results (Observed Runs)
+## Results
 
-> **Transparency Note:** `xgboost` is not installed in the verification environment (`HAS_XGBOOST=False`), so gradient-boosted comparisons below used `sklearn.ensemble.HistGradientBoostingClassifier` (`XGBoost (HistGB fallback)`). All metrics are reported honestly without smoothing or inflation.
+All numbers come from post-final-edit runs with 10 seeds and F1-calibrated thresholds.
 
-### A. Real NetFlow Subset — `NF-UNSW-NB15-v3.csv` (`20,000` flows, 10 seeds, F1-Calibrated)
+### A. Real NetFlow subset: NF-UNSW-NB15-v3 (`--nrows 20000`)
 
-| Model | Precision | Recall | F1 (Mean ± SD) | PR-AUC | MCC | FPR (%) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **E-GraphSAGE** | 0.976 | 1.000 | **0.988 ± 0.007** | 0.993 | 0.987 | 0.21 |
-| **Proposed GCN** | 0.969 | 0.996 | **0.982 ± 0.007** | 0.998 | 0.981 | 0.26 |
-| **Random Forest** | 0.970 | 0.953 | **0.962 ± 0.004** | 0.991 | 0.959 | 0.24 |
-| **Graph-Free MLP** | 0.953 | 0.969 | **0.961 ± 0.017** | 0.970 | 0.958 | 0.39 |
-| **XGBoost (HistGB fallback)** | 0.972 | 0.950 | **0.961 ± 0.005** | 0.991 | 0.958 | 0.22 |
-| **GAT** | 0.929 | 0.979 | **0.953 ± 0.033** | 0.953 | 0.949 | 0.63 |
+Splits: train = 134 windows (68,431 edges, 6,721 positive), val = 33 windows (14,146 edges, 996 positive), test = 37 windows (20,471 edges, 1,553 positive).
 
-* **Paired Wilcoxon (10 seeds):** `Proposed GCN` outperformed `Random Forest` (`+0.021` F1, `10/10`, `p = 0.0020`), `HistGB` (`+0.022`, `10/10`, `p = 0.0020`), `Graph-Free MLP` (`+0.021`, `9/10`, `p = 0.0039`), and `GAT` (`+0.029`, `10/10`, `p = 0.0020`); it was slightly below `E-GraphSAGE` (`-0.005`, `p = 0.1055`, not significant).
+| Model | Precision | Recall | F1 (mean ± SD) | PR-AUC | MCC | FPR (%) | Alerts/hr |
+|---|---|---|---|---|---|---|---|
+| E-GraphSAGE | 0.976 | 1.000 | 0.988 ± 0.007 | 0.993 | 0.987 | 0.21 | 1179.3 |
+| **Proposed GCN** | 0.969 | 0.996 | 0.982 ± 0.007 | 0.998 | 0.981 | 0.26 | 1181.9 |
+| Random Forest | 0.970 | 0.953 | 0.962 ± 0.004 | 0.991 | 0.959 | 0.24 | 1129.5 |
+| Graph-Free MLP | 0.953 | 0.969 | 0.961 ± 0.017 | 0.970 | 0.958 | 0.39 | 1169.5 |
+| XGBoost (HistGB fallback) | 0.972 | 0.950 | 0.961 ± 0.005 | 0.991 | 0.958 | 0.22 | 1123.5 |
+| GAT | 0.929 | 0.979 | 0.953 ± 0.033 | 0.953 | 0.949 | 0.63 | 1214.2 |
 
-### B. Synthetic Enterprise Testbed — Scenarios `S1–S5` (`7,332` flows, `1.80%` malicious, 10 seeds)
+**Paired Wilcoxon (Proposed GCN vs baselines, 10 seeds):**
 
-| Model | Precision | Recall | F1 (Mean ± SD) | PR-AUC | MCC | FPR (%) | False Alerts/hr |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **E-GraphSAGE** | 0.972 | 0.992 | **0.982 ± 0.011** | 0.999 | 0.981 | 0.064 | 4.40 |
-| **GAT** | 0.996 | 0.946 | **0.970 ± 0.020** | 0.999 | 0.970 | 0.008 | 0.58 |
-| **XGBoost (HistGB fallback)** | 0.940 | 0.990 | **0.964 ± 0.012** | 0.987 | 0.964 | 0.137 | 9.46 |
-| **Random Forest** | 0.966 | 0.937 | **0.951 ± 0.020** | 0.995 | 0.950 | 0.072 | 4.98 |
-| **Graph-Free MLP** | 0.999 | 0.889 | **0.940 ± 0.021** | 0.997 | 0.941 | 0.002 | 0.17 |
-| **Proposed GCN** | 0.997 | 0.867 | **0.926 ± 0.036** | 0.998 | 0.927 | 0.007 | 0.50 |
+| Baseline | ΔF1 | Seeds won | p-value |
+|---|---|---|---|
+| Random Forest | +0.021 | 10/10 | 0.0020 |
+| HistGB | +0.022 | 10/10 | 0.0020 |
+| Graph-Free MLP | +0.021 | 9/10 | 0.0039 |
+| GAT | +0.029 | 10/10 | 0.0020 |
+| E-GraphSAGE | −0.005 | 2/10 | 0.1055 (not significant) |
 
-* **Key Diagnostic Findings (Consistent with Manuscript):**
-  * **Context vs. Message Passing:** `Proposed GCN` beat `RF` and `HistGB` on PR-AUC in `10/10` seeds (`p = 0.0020`), and under alert-budget calibration reached `F1 = 0.960 ± 0.035` (`0.08` false alerts/hr), **but** at the F1-calibrated cutoff it did not beat the feature-matched `Graph-Free MLP` (`p = 0.375`), `GAT`, or `E-GraphSAGE`—confirming that engineered host context drives much of the gain on compact topologies.
-  * **Edge Features Matter Most:** Removing edge features from the head (`- edge features in head`) dropped synthetic single-seed F1 from `0.896` to `0.743` (`PR-AUC: 0.997 -> 0.771`).
-  * **Leave-One-Attack-Type-Out (LOAO):** Recall on completely withheld scenarios fell sharply (e.g., `S1_SMB_SingleHop`: `0.167 -> 0.000`; `S4_LowAndSlow`: `0.958 -> 0.292`; `S5_FanOut_Scan`: `0.958 -> 0.500`), underscoring the need for purple-team scenario replay.
-  * **Adversarial Robustness:** `port_blend_100` collapsed clean GCN F1 (`0.885 -> 0.032`, retention `ρ = 0.036`); adversarial augmentation recovered `0.971` (`ρ = 0.996`) and raised `combined` evasion F1 from `0.364` to `0.671` (with higher FPR under heavy chaff).
-  * **Concept Drift Recovery:** Injecting a benign backup/RDP shift triggered `D1` (`p = 5.88e-245`) and flagged `novelty` via `D2` PSI (`0.410`), dropping F1 from `0.972` to `0.235` (`10.96%` FPR); SOC-verdict replay retraining restored F1 to `0.871` (`0.31%` FPR).
-  * **CPU Scalability:** At `|V| = 50,000` hosts and `|E| = 500,000` flows per window, GCN build + inference ran in **`360.5–377.4 ms`** (`β ≈ 0.71–0.76`, `~49.8 MB` traced peak memory), faster than GAT (`442.7–450.0 ms`).
+### B. Synthetic multi-hop testbed (`--synthetic`)
 
-### Visual Summaries
+Splits: 7,332 flows (1.80% malicious across S1 to S5); train = 600 windows (210 positive), val = 425 windows (180 positive), test = 429 windows (180 positive).
 
-| Model Comparison (UNSW-NB15, 10 Seeds) | Test PR Curves (UNSW-NB15) | CPU Latency & Memory Scaling |
-| :---: | :---: | :---: |
-| ![Model Comparison](outputs_unsw_subset/model_comparison.png) | ![PR Curve](outputs_unsw_subset/pr_curve.png) | ![Latency Scaling](outputs_synthetic_testbed/latency_scaling.png) |
+| Model | Precision | Recall | F1 (mean ± SD) | PR-AUC | MCC | FPR (%) | False alerts/hr |
+|---|---|---|---|---|---|---|---|
+| E-GraphSAGE | 0.972 | 0.992 | 0.982 ± 0.011 | 0.999 | 0.981 | 0.064 | 4.40 |
+| GAT | 0.996 | 0.946 | 0.970 ± 0.020 | 0.999 | 0.970 | 0.008 | 0.58 |
+| XGBoost (HistGB fallback) | 0.940 | 0.990 | 0.964 ± 0.012 | 0.987 | 0.964 | 0.137 | 9.46 |
+| Random Forest | 0.966 | 0.937 | 0.951 ± 0.020 | 0.995 | 0.950 | 0.072 | 4.98 |
+| Graph-Free MLP | 0.999 | 0.889 | 0.940 ± 0.021 | 0.997 | 0.941 | 0.002 | 0.17 |
+| **Proposed GCN** | 0.997 | 0.867 | 0.926 ± 0.036 | 0.998 | 0.927 | 0.007 | 0.50 |
+
+**Honest comparison:** the Proposed GCN beat RF and HistGB on PR-AUC in 10/10 seeds (p = 0.0020). Under alert-budget calibration it reached F1 = 0.960 ± 0.035 at 0.08 false alerts/hr. At the F1-calibrated threshold it did not outperform Graph-Free MLP (p = 0.375), GAT (p = 0.0195) or E-GraphSAGE (p = 0.0098), which reflects that engineered host features supply most of the signal on small topologies.
 
 ---
 
-## 🔒 Ethical & Operational Note
+## Studies Included
 
-This study used a controlled synthetic enterprise testbed and publicly available benchmark datasets (`CSE-CIC-IDS2018` and UQ NetFlow corpora). It involved no human participants and no collection of personal data. In production deployments, NetFlow monitors should be paired with segmentation, least-privilege administration, and endpoint telemetry rather than relied upon in isolation.
+| Study | Output file | Key finding |
+|---|---|---|
+| Ablations (graph, LM features, edge head, 1/2/3 layers, focal loss, no residual, Δ ∈ {30, 60, 120, 300} s) | `ablations.csv` | Removing edge features from the head hurt most (F1 0.896 → 0.743, PR-AUC 0.997 → 0.771) |
+| Leave-one-attack-type-out (LOAO) | `loao_generalization.csv` | Recall on withheld techniques dropped sharply (S4_LowAndSlow 0.958 → 0.292, S5_FanOut_Scan 0.958 → 0.500) |
+| Adversarial evasion and augmentation | `adversarial_robustness.csv` | `port_blend_100` collapsed clean F1 (0.885 → 0.032); augmentation recovered 0.971 |
+| Drift detection and SOC-verdict retraining | `drift_simulation.csv` | F1 fell from 0.972 to 0.235 after drift; retraining recovered 0.871 (0.31% FPR) |
+| CPU scalability (Zipf graphs up to 50,000 nodes / 500,000 edges) | `scalability_benchmark.csv` | GCN build + inference ≈ 360 to 377 ms, faster than GAT (≈ 443 to 450 ms) |
+| Incident aggregation | `incidents_explained.json` | Top deviating features and normalised GCN neighbour weights per incident |
+
+---
+
+## Known Limitations
+
+- **XGBoost fallback:** if `xgboost` is not installed (`HAS_XGBOOST=False`), the gradient-boosted baseline is `HistGradientBoostingClassifier`, labelled as such in every table. Run `pip install xgboost` for the exact `XGBClassifier` comparison.
+- **UNSW is not lateral movement:** NF-UNSW-NB15-v3 has no multi-hop chains (`max_chain_depth = 0`), so only the `--synthetic` run exercises true lateral movement (S1 to S5, `chain_depth > 0`).
+- **LM-feature ablation on UNSW:** removing lateral-movement features slightly raised single-seed F1 (0.975 → 0.984) because UNSW attacks are not lateral movement.
+- **Unseen attack types:** on UNSW, held-out Exploits recall dropped from 0.973 to 0.602 (PR-AUC 0.989 → 0.945).
+- **Drift slice on UNSW:** the short pre-drift test slice contained 0 attacks (106 benign edges). Post-drift F1 fell to 0.648 (FPR 6.92%) and SOC retraining restored F1 = 0.982.
+- **Small topologies:** engineered host features carry much of the signal, so graph models show smaller gains on the synthetic testbed.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Upload fails above 200 MB | Check that `maxUploadSize` is set in `.streamlit/config.toml` and that Streamlit is launched from inside `Main` |
+| Browser slows or crashes on a multi-GB file | Use the local file path input rather than the uploader |
+| `ModuleNotFoundError: torch_geometric` | Install PyTorch Geometric matching your PyTorch build |
+| Different results between runs | Confirm the same seed list, and note that XGBoost vs the HistGB fallback changes the baseline numbers |
+| Evasion or RFC1918 anomalies on Python 3.13 | The code uses explicit RFC1918 CIDR checks because `ipaddress.is_private` flags `198.51.100.0/24` as private in Python 3.13 |
+
+---
+
+## Citation
+
+If you use the NetFlow dataset, please cite the dataset and its paper:
+
+- Luay, M., Layeghy, S., Sarhan, M., Hoseininoorbin, S., Moustafa, N., and Portmann, M. (2025). *NF-UNSW-NB15-v3*. The University of Queensland. Dataset. https://doi.org/10.48610/6e0eda1
+- Dataset paper: https://arxiv.org/abs/2503.04404
+
+The underlying UNSW-NB15 data was created by Moustafa and Slay (2015); see https://research.unsw.edu.au/projects/unsw-nb15-dataset for the papers to cite. Free use is granted for academic research; commercial use should be agreed with the authors.
+
+---
+
+## Author
+
+**Gururaghav V**, Chennai, Tamil Nadu, India
+
+> Add your license and contact details here before publishing the repository.
