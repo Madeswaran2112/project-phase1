@@ -300,5 +300,5 @@ Original UNSW-NB15 dataset by Moustafa & Slay (2015): https://research.unsw.edu.
 
 ## Authors
 
-**Gururaghav V** (`V. Guru Raghav Ponjeevith`) · P. Sundaravadivel · G. Abinaya · S. Harisha · M. Madeswaran  
+P. Sundaravadivel · G. Abinaya · S. Harisha · M. Madeswaran · V. Guru Raghav Ponjeevith
 Saveetha Engineering College, Chennai, Tamil Nadu, India
