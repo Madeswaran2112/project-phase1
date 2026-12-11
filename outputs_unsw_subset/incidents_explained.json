@@ -1,0 +1,4534 @@
+[
+  {
+    "incident_id": "INC-001",
+    "priority_score": 151.938,
+    "start_s": 34728.29,
+    "end_s": 34786.41,
+    "num_alerts": 152,
+    "max_chain_depth": 0,
+    "involved_hosts": [
+      "149.171.126.10",
+      "149.171.126.11",
+      "149.171.126.12",
+      "149.171.126.13",
+      "149.171.126.14",
+      "149.171.126.15",
+      "149.171.126.16",
+      "149.171.126.17",
+      "149.171.126.18",
+      "149.171.126.19",
+      "175.45.176.0",
+      "175.45.176.1",
+      "175.45.176.2",
+      "175.45.176.3"
+    ],
+    "true_malicious_alerts": 152,
+    "hops": [
+      {
+        "flow_index": 16502,
+        "timestamp_s": 34728.29,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.15",
+        "dst_port": 179,
+        "score": 0.9993,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -2.059,
+            "raw_value": 6.483
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.905,
+            "raw_value": 0.145
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.56,
+            "raw_value": 4.344
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.375,
+            "raw_value": 3.885
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.229,
+            "raw_value": 0.839
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1917
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1634
+          }
+        ]
+      },
+      {
+        "flow_index": 16514,
+        "timestamp_s": 34729.51,
+        "src_ip": "175.45.176.2",
+        "dst_ip": "149.171.126.11",
+        "dst_port": 1723,
+        "score": 0.9995,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.826,
+            "raw_value": 0.167
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.723,
+            "raw_value": 7.152
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.497,
+            "raw_value": 2.303
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.11,
+            "raw_value": 4.111
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.062,
+            "raw_value": 11.05
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.1952
+          },
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.1923
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1768
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1923
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.179
+          },
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.1553
+          }
+        ]
+      },
+      {
+        "flow_index": 16515,
+        "timestamp_s": 34729.54,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.11",
+        "dst_port": 111,
+        "score": 0.9999,
+        "true_label": 1,
+        "attack_type": "Reconnaissance",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_in_pkts",
+            "z_deviation": -1.398,
+            "raw_value": 1.099
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.4573
+          },
+          {
+            "host": "149.171.126.14",
+            "norm_weight": 0.1977
+          },
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.1553
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1923
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.179
+          },
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.1553
+          }
+        ]
+      },
+      {
+        "flow_index": 16528,
+        "timestamp_s": 34730.21,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.19",
+        "dst_port": 179,
+        "score": 0.9997,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.905,
+            "raw_value": 0.145
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.56,
+            "raw_value": 4.344
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1917
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1462
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.139
+          }
+        ]
+      },
+      {
+        "flow_index": 16541,
+        "timestamp_s": 34730.71,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.19",
+        "dst_port": 179,
+        "score": 0.9998,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.905,
+            "raw_value": 0.145
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.56,
+            "raw_value": 4.344
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.195,
+            "raw_value": 8.202
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1917
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1462
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.139
+          }
+        ]
+      },
+      {
+        "flow_index": 16542,
+        "timestamp_s": 34730.73,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.11",
+        "dst_port": 111,
+        "score": 0.9987,
+        "true_label": 1,
+        "attack_type": "Reconnaissance",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -2.183,
+            "raw_value": 6.236
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.929,
+            "raw_value": 0.138
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.634,
+            "raw_value": 4.477
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.58,
+            "raw_value": 1.009
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.336,
+            "raw_value": 3.919
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4026
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.377
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1894
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1923
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.179
+          },
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.1553
+          }
+        ]
+      },
+      {
+        "flow_index": 16557,
+        "timestamp_s": 34731.25,
+        "src_ip": "175.45.176.2",
+        "dst_ip": "149.171.126.11",
+        "dst_port": 1723,
+        "score": 0.9995,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.826,
+            "raw_value": 0.167
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.739,
+            "raw_value": 7.119
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.497,
+            "raw_value": 2.303
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.11,
+            "raw_value": 4.111
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.062,
+            "raw_value": 11.05
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.1952
+          },
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.1923
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1768
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1923
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.179
+          },
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.1553
+          }
+        ]
+      },
+      {
+        "flow_index": 16573,
+        "timestamp_s": 34731.8,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.19",
+        "dst_port": 179,
+        "score": 0.9998,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.905,
+            "raw_value": 0.145
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.56,
+            "raw_value": 4.344
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1917
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1462
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.139
+          }
+        ]
+      },
+      {
+        "flow_index": 16574,
+        "timestamp_s": 34731.82,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.15",
+        "dst_port": 179,
+        "score": 0.9994,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.908,
+            "raw_value": 6.785
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.905,
+            "raw_value": 0.145
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.56,
+            "raw_value": 4.344
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.352,
+            "raw_value": 3.904
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1917
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1634
+          }
+        ]
+      },
+      {
+        "flow_index": 16577,
+        "timestamp_s": 34731.94,
+        "src_ip": "175.45.176.3",
+        "dst_ip": "149.171.126.11",
+        "dst_port": 46321,
+        "score": 0.9989,
+        "true_label": 1,
+        "attack_type": "Shellcode",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.912,
+            "raw_value": 0.143
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.658,
+            "raw_value": 7.281
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.391,
+            "raw_value": 2.197
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.358,
+            "raw_value": 3.899
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.17",
+            "norm_weight": 0.2209
+          },
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.179
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1574
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1923
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.179
+          },
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.1553
+          }
+        ]
+      },
+      {
+        "flow_index": 16584,
+        "timestamp_s": 34732.16,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.19",
+        "dst_port": 4433,
+        "score": 0.9999,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.929,
+            "raw_value": 0.138
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.634,
+            "raw_value": 4.477
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4026
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.377
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1894
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.377
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1332
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1233
+          }
+        ]
+      },
+      {
+        "flow_index": 16604,
+        "timestamp_s": 34732.85,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.19",
+        "dst_port": 179,
+        "score": 0.9998,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.929,
+            "raw_value": 0.138
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.634,
+            "raw_value": 4.477
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.041,
+            "raw_value": 8.51
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4026
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.377
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1894
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.377
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1332
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1233
+          }
+        ]
+      },
+      {
+        "flow_index": 16621,
+        "timestamp_s": 34733.79,
+        "src_ip": "175.45.176.2",
+        "dst_ip": "149.171.126.18",
+        "dst_port": 80,
+        "score": 0.9993,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -2.066,
+            "raw_value": 0.1
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.778,
+            "raw_value": 7.042
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.367,
+            "raw_value": 3.892
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.254
+          },
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.2414
+          },
+          {
+            "host": "149.171.126.17",
+            "norm_weight": 0.1763
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.2602
+          },
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.1708
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.138
+          }
+        ]
+      },
+      {
+        "flow_index": 16630,
+        "timestamp_s": 34734.1,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.15",
+        "dst_port": 179,
+        "score": 0.9993,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -2.066,
+            "raw_value": 6.469
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.905,
+            "raw_value": 0.145
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.56,
+            "raw_value": 4.344
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.375,
+            "raw_value": 3.885
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.245,
+            "raw_value": 0.847
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1917
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1634
+          }
+        ]
+      },
+      {
+        "flow_index": 16631,
+        "timestamp_s": 34734.12,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.19",
+        "dst_port": 179,
+        "score": 0.9998,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.905,
+            "raw_value": 0.145
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.56,
+            "raw_value": 4.344
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1917
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1462
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.139
+          }
+        ]
+      },
+      {
+        "flow_index": 16637,
+        "timestamp_s": 34734.29,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 1.0,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": -1.464,
+            "raw_value": 4.745
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.4573
+          },
+          {
+            "host": "149.171.126.14",
+            "norm_weight": 0.1977
+          },
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.1553
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.4573
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1403
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.0819
+          }
+        ]
+      },
+      {
+        "flow_index": 16638,
+        "timestamp_s": 34734.29,
+        "src_ip": "175.45.176.2",
+        "dst_ip": "149.171.126.11",
+        "dst_port": 110,
+        "score": 0.9975,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 3.465,
+            "raw_value": 1.92
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 2.213,
+            "raw_value": 6.943
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -2.066,
+            "raw_value": 0.1
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": 1.897,
+            "raw_value": 5.631
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 1.745,
+            "raw_value": 12.758
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.254
+          },
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.2414
+          },
+          {
+            "host": "149.171.126.17",
+            "norm_weight": 0.1763
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.254
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.2062
+          },
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.1708
+          }
+        ]
+      },
+      {
+        "flow_index": 16640,
+        "timestamp_s": 34734.44,
+        "src_ip": "175.45.176.2",
+        "dst_ip": "149.171.126.11",
+        "dst_port": 1723,
+        "score": 0.9995,
+        "true_label": 1,
+        "attack_type": "Fuzzers",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.826,
+            "raw_value": 0.167
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.736,
+            "raw_value": 7.126
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.497,
+            "raw_value": 2.303
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.11,
+            "raw_value": 4.111
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.062,
+            "raw_value": 11.05
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.1952
+          },
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.1923
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1768
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1923
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.179
+          },
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.1553
+          }
+        ]
+      },
+      {
+        "flow_index": 16662,
+        "timestamp_s": 34735.44,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 1.0,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": -1.464,
+            "raw_value": 4.745
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.4573
+          },
+          {
+            "host": "149.171.126.14",
+            "norm_weight": 0.1977
+          },
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.1553
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.4573
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1403
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.0819
+          }
+        ]
+      },
+      {
+        "flow_index": 16668,
+        "timestamp_s": 34735.74,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.15",
+        "dst_port": 111,
+        "score": 0.9998,
+        "true_label": 1,
+        "attack_type": "Reconnaissance",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.905,
+            "raw_value": 0.145
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.3723
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1917
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.4023
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1634
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-002",
+    "priority_score": 110.866,
+    "start_s": 35393.9,
+    "end_s": 35492.59,
+    "num_alerts": 110,
+    "max_chain_depth": 1,
+    "involved_hosts": [
+      "149.171.126.10",
+      "149.171.126.11",
+      "149.171.126.12",
+      "149.171.126.13",
+      "149.171.126.14",
+      "149.171.126.15",
+      "149.171.126.16",
+      "149.171.126.17",
+      "149.171.126.18",
+      "149.171.126.19",
+      "175.45.176.0",
+      "175.45.176.1",
+      "175.45.176.2",
+      "175.45.176.3"
+    ],
+    "true_malicious_alerts": 110,
+    "hops": [
+      {
+        "flow_index": 18305,
+        "timestamp_s": 35393.9,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.17",
+        "dst_port": 110,
+        "score": 0.9952,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 1,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.7,
+            "raw_value": 6.506
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.431,
+            "raw_value": 4.111
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.17,
+            "raw_value": 3.638
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 1.073,
+            "raw_value": 10.891
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5613
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1817
+          },
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.1212
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.2638
+          },
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.1735
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1484
+          }
+        ]
+      },
+      {
+        "flow_index": 18323,
+        "timestamp_s": 35394.93,
+        "src_ip": "175.45.176.3",
+        "dst_ip": "149.171.126.18",
+        "dst_port": 80,
+        "score": 0.9992,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.593,
+            "raw_value": 2.398
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.377,
+            "raw_value": 7.841
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.042,
+            "raw_value": 4.169
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.2084
+          },
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.1865
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1765
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1725
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1422
+          }
+        ]
+      },
+      {
+        "flow_index": 18347,
+        "timestamp_s": 35395.47,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 0.9993,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.535,
+            "raw_value": 4.29
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5415
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1704
+          },
+          {
+            "host": "149.171.126.14",
+            "norm_weight": 0.1425
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5415
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0786
+          }
+        ]
+      },
+      {
+        "flow_index": 18356,
+        "timestamp_s": 35395.97,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 0.9993,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.535,
+            "raw_value": 4.29
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5415
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1704
+          },
+          {
+            "host": "149.171.126.14",
+            "norm_weight": 0.1425
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5415
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0786
+          }
+        ]
+      },
+      {
+        "flow_index": 18366,
+        "timestamp_s": 35396.31,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.17",
+        "dst_port": 80,
+        "score": 0.9977,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.046,
+            "raw_value": 5.949
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": 0.826,
+            "raw_value": 4.0
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 0.797,
+            "raw_value": 1.609
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.3071
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.3071
+          },
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.2096
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.2034
+          },
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.1667
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1354
+          }
+        ]
+      },
+      {
+        "flow_index": 18385,
+        "timestamp_s": 35396.96,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 80,
+        "score": 0.9986,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.535,
+            "raw_value": 4.29
+          },
+          {
+            "feature": "src.log_out_deg",
+            "z_deviation": 1.299,
+            "raw_value": 3.871
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.272,
+            "raw_value": 2.079
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": 1.061,
+            "raw_value": 0.966
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5415
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1704
+          },
+          {
+            "host": "149.171.126.14",
+            "norm_weight": 0.1425
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5415
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0786
+          }
+        ]
+      },
+      {
+        "flow_index": 18401,
+        "timestamp_s": 35397.52,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 0.9996,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.609,
+            "raw_value": 4.419
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1665
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1534
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.0992
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0741
+          }
+        ]
+      },
+      {
+        "flow_index": 18411,
+        "timestamp_s": 35397.86,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 0.9996,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.609,
+            "raw_value": 4.419
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1665
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1534
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.0992
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0741
+          }
+        ]
+      },
+      {
+        "flow_index": 18442,
+        "timestamp_s": 35399.08,
+        "src_ip": "175.45.176.3",
+        "dst_ip": "149.171.126.11",
+        "dst_port": 80,
+        "score": 0.9993,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.809,
+            "raw_value": 6.599
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.593,
+            "raw_value": 2.398
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 0.992,
+            "raw_value": 10.666
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.2084
+          },
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.1865
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1765
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.2084
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1595
+          }
+        ]
+      },
+      {
+        "flow_index": 18456,
+        "timestamp_s": 35399.68,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 0.9996,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.609,
+            "raw_value": 4.419
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1665
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1534
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.0992
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0741
+          }
+        ]
+      },
+      {
+        "flow_index": 18470,
+        "timestamp_s": 35400.29,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 0.9996,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.609,
+            "raw_value": 4.419
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1665
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1534
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.0992
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0741
+          }
+        ]
+      },
+      {
+        "flow_index": 18471,
+        "timestamp_s": 35400.32,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.19",
+        "dst_port": 80,
+        "score": 0.999,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.847,
+            "raw_value": 6.631
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.245,
+            "raw_value": 0.846
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.328
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.2063
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.2063
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.328
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1209
+          }
+        ]
+      },
+      {
+        "flow_index": 18530,
+        "timestamp_s": 35402.76,
+        "src_ip": "175.45.176.2",
+        "dst_ip": "149.171.126.18",
+        "dst_port": 80,
+        "score": 0.9923,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 2.277,
+            "raw_value": 6.998
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 2.043,
+            "raw_value": 1.233
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": 1.693,
+            "raw_value": 5.342
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 1.654,
+            "raw_value": 12.503
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.272,
+            "raw_value": 2.079
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.17",
+            "norm_weight": 0.2638
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1725
+          },
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.1595
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1725
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1422
+          }
+        ]
+      },
+      {
+        "flow_index": 18531,
+        "timestamp_s": 35402.81,
+        "src_ip": "175.45.176.1",
+        "dst_ip": "149.171.126.16",
+        "dst_port": 111,
+        "score": 0.9953,
+        "true_label": 1,
+        "attack_type": "Reconnaissance",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.801,
+            "raw_value": 6.997
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.336,
+            "raw_value": 3.919
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.137,
+            "raw_value": 1.946
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.19",
+            "norm_weight": 0.328
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.2063
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.2063
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.2063
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1765
+          },
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.1147
+          }
+        ]
+      },
+      {
+        "flow_index": 18542,
+        "timestamp_s": 35403.29,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 0.9996,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.609,
+            "raw_value": 4.419
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1665
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1534
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.0992
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0741
+          }
+        ]
+      },
+      {
+        "flow_index": 18558,
+        "timestamp_s": 35404.13,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 0.9996,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.609,
+            "raw_value": 4.419
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1665
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1534
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.0992
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0741
+          }
+        ]
+      },
+      {
+        "flow_index": 18561,
+        "timestamp_s": 35404.2,
+        "src_ip": "175.45.176.3",
+        "dst_ip": "149.171.126.17",
+        "dst_port": 25,
+        "score": 0.9997,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 1,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": 1.644,
+            "raw_value": 9.854
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.593,
+            "raw_value": 2.398
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.472,
+            "raw_value": 0.956
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.07,
+            "raw_value": 5.97
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.2084
+          },
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.1865
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1765
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.2638
+          },
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.1735
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1484
+          }
+        ]
+      },
+      {
+        "flow_index": 18574,
+        "timestamp_s": 35404.92,
+        "src_ip": "175.45.176.3",
+        "dst_ip": "149.171.126.12",
+        "dst_port": 80,
+        "score": 0.9998,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": 2.165,
+            "raw_value": 10.711
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 2.056,
+            "raw_value": 6.809
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.593,
+            "raw_value": 2.398
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.2158
+          },
+          {
+            "host": "149.171.126.18",
+            "norm_weight": 0.1988
+          },
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.1988
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.2158
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.1372
+          },
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.1092
+          }
+        ]
+      },
+      {
+        "flow_index": 18601,
+        "timestamp_s": 35405.89,
+        "src_ip": "175.45.176.3",
+        "dst_ip": "149.171.126.19",
+        "dst_port": 13666,
+        "score": 1.0,
+        "true_label": 1,
+        "attack_type": "Exploits",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.593,
+            "raw_value": 2.398
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.225,
+            "raw_value": 6.101
+          },
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": 1.165,
+            "raw_value": 9.066
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.11",
+            "norm_weight": 0.2084
+          },
+          {
+            "host": "149.171.126.12",
+            "norm_weight": 0.1865
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1765
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.1",
+            "norm_weight": 0.328
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.1209
+          }
+        ]
+      },
+      {
+        "flow_index": 18618,
+        "timestamp_s": 35406.6,
+        "src_ip": "175.45.176.0",
+        "dst_ip": "149.171.126.10",
+        "dst_port": 53,
+        "score": 0.9996,
+        "true_label": 1,
+        "attack_type": "Generic",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": -2.848,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": -2.089,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.proto_tcp",
+            "z_deviation": -1.747,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": 1.609,
+            "raw_value": 4.419
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": -1.571,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.10",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "149.171.126.15",
+            "norm_weight": 0.1665
+          },
+          {
+            "host": "149.171.126.16",
+            "norm_weight": 0.1534
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "175.45.176.0",
+            "norm_weight": 0.5366
+          },
+          {
+            "host": "175.45.176.2",
+            "norm_weight": 0.0992
+          },
+          {
+            "host": "175.45.176.3",
+            "norm_weight": 0.0741
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-003",
+    "priority_score": 13.247,
+    "start_s": 35393.26,
+    "end_s": 35396.96,
+    "num_alerts": 16,
+    "max_chain_depth": 0,
+    "involved_hosts": [
+      "149.171.126.0",
+      "149.171.126.1",
+      "149.171.126.3",
+      "149.171.126.6",
+      "149.171.126.9",
+      "59.166.0.0",
+      "59.166.0.2",
+      "59.166.0.3",
+      "59.166.0.4",
+      "59.166.0.6",
+      "59.166.0.9"
+    ],
+    "true_malicious_alerts": 0,
+    "hops": [
+      {
+        "flow_index": 18300,
+        "timestamp_s": 35393.26,
+        "src_ip": "59.166.0.2",
+        "dst_ip": "149.171.126.9",
+        "dst_port": 80,
+        "score": 0.9059,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -2.427,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.819,
+            "raw_value": 12.339
+          },
+          {
+            "feature": "src.log_bytes_var",
+            "z_deviation": 1.107,
+            "raw_value": 25.012
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.009,
+            "raw_value": 5.917
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.2064
+          },
+          {
+            "host": "149.171.126.9",
+            "norm_weight": 0.1536
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1325
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.1872
+          },
+          {
+            "host": "59.166.0.2",
+            "norm_weight": 0.1536
+          },
+          {
+            "host": "59.166.0.3",
+            "norm_weight": 0.1536
+          }
+        ]
+      },
+      {
+        "flow_index": 18304,
+        "timestamp_s": 35393.86,
+        "src_ip": "59.166.0.3",
+        "dst_ip": "149.171.126.1",
+        "dst_port": 80,
+        "score": 0.9532,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.025,
+            "raw_value": 0.74
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.009,
+            "raw_value": 5.917
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": 0.826,
+            "raw_value": 4.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.1",
+            "norm_weight": 0.1982
+          },
+          {
+            "host": "149.171.126.9",
+            "norm_weight": 0.1536
+          },
+          {
+            "host": "149.171.126.5",
+            "norm_weight": 0.141
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.3",
+            "norm_weight": 0.1982
+          },
+          {
+            "host": "59.166.0.4",
+            "norm_weight": 0.1654
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.1524
+          }
+        ]
+      },
+      {
+        "flow_index": 18307,
+        "timestamp_s": 35394.26,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.3",
+        "dst_port": 80,
+        "score": 0.9424,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 2.187,
+            "raw_value": 12.967
+          },
+          {
+            "feature": "src.log_bytes_var",
+            "z_deviation": 1.345,
+            "raw_value": 26.539
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.272,
+            "raw_value": 2.079
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.009,
+            "raw_value": 5.917
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "149.171.126.3",
+            "norm_weight": 0.1712
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.4",
+            "norm_weight": 0.2033
+          },
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.1712
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.1181
+          }
+        ]
+      },
+      {
+        "flow_index": 18309,
+        "timestamp_s": 35394.36,
+        "src_ip": "59.166.0.4",
+        "dst_ip": "149.171.126.3",
+        "dst_port": 80,
+        "score": 0.9529,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.01,
+            "raw_value": 0.733
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.009,
+            "raw_value": 5.917
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": 0.826,
+            "raw_value": 4.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.3",
+            "norm_weight": 0.2033
+          },
+          {
+            "host": "149.171.126.1",
+            "norm_weight": 0.1654
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.4",
+            "norm_weight": 0.2033
+          },
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.1712
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.1181
+          }
+        ]
+      },
+      {
+        "flow_index": 18312,
+        "timestamp_s": 35394.5,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.9",
+        "dst_port": 80,
+        "score": 0.9783,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 2.187,
+            "raw_value": 12.967
+          },
+          {
+            "feature": "src.log_bytes_var",
+            "z_deviation": 1.345,
+            "raw_value": 26.539
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.272,
+            "raw_value": 2.079
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.089,
+            "raw_value": 0.771
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "149.171.126.3",
+            "norm_weight": 0.1712
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.1872
+          },
+          {
+            "host": "59.166.0.2",
+            "norm_weight": 0.1536
+          },
+          {
+            "host": "59.166.0.3",
+            "norm_weight": 0.1536
+          }
+        ]
+      },
+      {
+        "flow_index": 18316,
+        "timestamp_s": 35394.72,
+        "src_ip": "59.166.0.0",
+        "dst_ip": "149.171.126.1",
+        "dst_port": 5190,
+        "score": 0.9766,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 2.744,
+            "raw_value": 1.572
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.773,
+            "raw_value": 12.261
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.626,
+            "raw_value": 7.345
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.391,
+            "raw_value": 2.197
+          },
+          {
+            "feature": "src.log_bytes_var",
+            "z_deviation": 1.25,
+            "raw_value": 25.93
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.8",
+            "norm_weight": 0.1929
+          },
+          {
+            "host": "149.171.126.2",
+            "norm_weight": 0.1594
+          },
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.1514
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.3",
+            "norm_weight": 0.1982
+          },
+          {
+            "host": "59.166.0.4",
+            "norm_weight": 0.1654
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.1524
+          }
+        ]
+      },
+      {
+        "flow_index": 18322,
+        "timestamp_s": 35394.92,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.0",
+        "dst_port": 6881,
+        "score": 0.595,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 5.74,
+            "raw_value": 3.02
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": 2.938,
+            "raw_value": 7.101
+          },
+          {
+            "feature": "edge.log_in_pkts",
+            "z_deviation": 2.789,
+            "raw_value": 6.469
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 2.286,
+            "raw_value": 14.259
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 2.187,
+            "raw_value": 12.967
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "149.171.126.3",
+            "norm_weight": 0.1712
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.185
+          },
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.129
+          }
+        ]
+      },
+      {
+        "flow_index": 18324,
+        "timestamp_s": 35394.93,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.0",
+        "dst_port": 6881,
+        "score": 0.6141,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 5.184,
+            "raw_value": 2.751
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": 2.693,
+            "raw_value": 6.756
+          },
+          {
+            "feature": "edge.log_in_pkts",
+            "z_deviation": 2.493,
+            "raw_value": 6.089
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 2.187,
+            "raw_value": 12.967
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 2.159,
+            "raw_value": 13.906
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "149.171.126.3",
+            "norm_weight": 0.1712
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.185
+          },
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.129
+          }
+        ]
+      },
+      {
+        "flow_index": 18325,
+        "timestamp_s": 35394.93,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.0",
+        "dst_port": 6881,
+        "score": 0.6852,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 5.393,
+            "raw_value": 2.852
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": 2.693,
+            "raw_value": 6.756
+          },
+          {
+            "feature": "edge.log_in_pkts",
+            "z_deviation": 2.521,
+            "raw_value": 6.125
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 2.187,
+            "raw_value": 12.967
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 2.159,
+            "raw_value": 13.906
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "149.171.126.3",
+            "norm_weight": 0.1712
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.185
+          },
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.129
+          }
+        ]
+      },
+      {
+        "flow_index": 18326,
+        "timestamp_s": 35394.95,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.0",
+        "dst_port": 6881,
+        "score": 0.7337,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 5.551,
+            "raw_value": 2.929
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": 2.693,
+            "raw_value": 6.756
+          },
+          {
+            "feature": "edge.log_in_pkts",
+            "z_deviation": 2.534,
+            "raw_value": 6.142
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 2.187,
+            "raw_value": 12.967
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 2.159,
+            "raw_value": 13.906
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "149.171.126.3",
+            "norm_weight": 0.1712
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.185
+          },
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.129
+          }
+        ]
+      },
+      {
+        "flow_index": 18329,
+        "timestamp_s": 35394.97,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.0",
+        "dst_port": 6881,
+        "score": 0.7567,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 5.622,
+            "raw_value": 2.963
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": 2.693,
+            "raw_value": 6.756
+          },
+          {
+            "feature": "edge.log_in_pkts",
+            "z_deviation": 2.531,
+            "raw_value": 6.138
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 2.187,
+            "raw_value": 12.967
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 2.159,
+            "raw_value": 13.906
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "149.171.126.3",
+            "norm_weight": 0.1712
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.185
+          },
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.129
+          }
+        ]
+      },
+      {
+        "flow_index": 18330,
+        "timestamp_s": 35394.97,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.0",
+        "dst_port": 6881,
+        "score": 0.7777,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 5.684,
+            "raw_value": 2.993
+          },
+          {
+            "feature": "edge.log_out_pkts",
+            "z_deviation": 2.693,
+            "raw_value": 6.756
+          },
+          {
+            "feature": "edge.log_in_pkts",
+            "z_deviation": 2.517,
+            "raw_value": 6.12
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 2.187,
+            "raw_value": 12.967
+          },
+          {
+            "feature": "edge.log_out_bytes",
+            "z_deviation": 2.159,
+            "raw_value": 13.906
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "149.171.126.3",
+            "norm_weight": 0.1712
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.185
+          },
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.129
+          }
+        ]
+      },
+      {
+        "flow_index": 18348,
+        "timestamp_s": 35395.56,
+        "src_ip": "59.166.0.2",
+        "dst_ip": "149.171.126.6",
+        "dst_port": 5190,
+        "score": 0.4866,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -2.427,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.819,
+            "raw_value": 12.339
+          },
+          {
+            "feature": "src.log_bytes_var",
+            "z_deviation": 1.107,
+            "raw_value": 25.012
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.09,
+            "raw_value": 0.771
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.2064
+          },
+          {
+            "host": "149.171.126.9",
+            "norm_weight": 0.1536
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1325
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "59.166.0.2",
+            "norm_weight": 0.1325
+          },
+          {
+            "host": "59.166.0.3",
+            "norm_weight": 0.1325
+          }
+        ]
+      },
+      {
+        "flow_index": 18353,
+        "timestamp_s": 35395.86,
+        "src_ip": "59.166.0.0",
+        "dst_ip": "149.171.126.3",
+        "dst_port": 80,
+        "score": 0.9342,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.773,
+            "raw_value": 12.261
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.391,
+            "raw_value": 2.197
+          },
+          {
+            "feature": "src.log_bytes_var",
+            "z_deviation": 1.25,
+            "raw_value": 25.93
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.074,
+            "raw_value": 5.973
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.8",
+            "norm_weight": 0.1929
+          },
+          {
+            "host": "149.171.126.2",
+            "norm_weight": 0.1594
+          },
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.1514
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.4",
+            "norm_weight": 0.2033
+          },
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.1712
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.1181
+          }
+        ]
+      },
+      {
+        "flow_index": 18384,
+        "timestamp_s": 35396.86,
+        "src_ip": "59.166.0.6",
+        "dst_ip": "149.171.126.0",
+        "dst_port": 80,
+        "score": 0.9851,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.272,
+            "raw_value": 2.079
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.156,
+            "raw_value": 0.803
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.009,
+            "raw_value": 5.917
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.9",
+            "norm_weight": 0.1872
+          },
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.185
+          },
+          {
+            "host": "149.171.126.1",
+            "norm_weight": 0.1524
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.3383
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.185
+          },
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.129
+          }
+        ]
+      },
+      {
+        "flow_index": 18387,
+        "timestamp_s": 35396.96,
+        "src_ip": "59.166.0.0",
+        "dst_ip": "149.171.126.6",
+        "dst_port": 80,
+        "score": 0.969,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.773,
+            "raw_value": 12.261
+          },
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.391,
+            "raw_value": 2.197
+          },
+          {
+            "feature": "src.log_bytes_var",
+            "z_deviation": 1.25,
+            "raw_value": 25.93
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 1.106,
+            "raw_value": 0.779
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.8",
+            "norm_weight": 0.1929
+          },
+          {
+            "host": "149.171.126.2",
+            "norm_weight": 0.1594
+          },
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.1514
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.1864
+          },
+          {
+            "host": "59.166.0.2",
+            "norm_weight": 0.1325
+          },
+          {
+            "host": "59.166.0.3",
+            "norm_weight": 0.1325
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-004",
+    "priority_score": 2.889,
+    "start_s": 30659.1,
+    "end_s": 30659.1,
+    "num_alerts": 3,
+    "max_chain_depth": 0,
+    "involved_hosts": [
+      "149.171.126.5",
+      "59.166.0.9"
+    ],
+    "true_malicious_alerts": 0,
+    "hops": [
+      {
+        "flow_index": 16498,
+        "timestamp_s": 30659.1,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.5",
+        "dst_port": 21,
+        "score": 0.9834,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": -2.95,
+            "raw_value": 2.303
+          },
+          {
+            "feature": "edge.log_in_pkts",
+            "z_deviation": -1.714,
+            "raw_value": 0.693
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": -1.56,
+            "raw_value": 6.582
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.309,
+            "raw_value": 3.942
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": 1.182,
+            "raw_value": 1.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.5",
+            "norm_weight": 0.5809
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.5809
+          }
+        ]
+      },
+      {
+        "flow_index": 16499,
+        "timestamp_s": 30659.1,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.5",
+        "dst_port": 21,
+        "score": 0.9788,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": -1.56,
+            "raw_value": 6.582
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": 1.182,
+            "raw_value": 1.0
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.094,
+            "raw_value": 4.124
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": -0.963,
+            "raw_value": 5.568
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.5",
+            "norm_weight": 0.5809
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.5809
+          }
+        ]
+      },
+      {
+        "flow_index": 16500,
+        "timestamp_s": 30659.1,
+        "src_ip": "59.166.0.9",
+        "dst_ip": "149.171.126.5",
+        "dst_port": 21,
+        "score": 0.9268,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": -1.56,
+            "raw_value": 6.582
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": 1.182,
+            "raw_value": 1.0
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.081,
+            "raw_value": 4.136
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.5",
+            "norm_weight": 0.5809
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.5809
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-005",
+    "priority_score": 1.982,
+    "start_s": 35396.16,
+    "end_s": 35396.28,
+    "num_alerts": 2,
+    "max_chain_depth": 0,
+    "involved_hosts": [
+      "149.171.126.4",
+      "149.171.126.7",
+      "59.166.0.8"
+    ],
+    "true_malicious_alerts": 0,
+    "hops": [
+      {
+        "flow_index": 18360,
+        "timestamp_s": 35396.16,
+        "src_ip": "59.166.0.8",
+        "dst_ip": "149.171.126.4",
+        "dst_port": 80,
+        "score": 0.9902,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.391,
+            "raw_value": 2.197
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.009,
+            "raw_value": 5.917
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 0.94,
+            "raw_value": 0.699
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.2327
+          },
+          {
+            "host": "149.171.126.8",
+            "norm_weight": 0.2294
+          },
+          {
+            "host": "149.171.126.5",
+            "norm_weight": 0.1544
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.1",
+            "norm_weight": 0.1869
+          },
+          {
+            "host": "59.166.0.6",
+            "norm_weight": 0.1234
+          },
+          {
+            "host": "59.166.0.0",
+            "norm_weight": 0.1177
+          }
+        ]
+      },
+      {
+        "flow_index": 18365,
+        "timestamp_s": 35396.28,
+        "src_ip": "59.166.0.8",
+        "dst_ip": "149.171.126.7",
+        "dst_port": 25974,
+        "score": 0.9914,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_fanout",
+            "z_deviation": 1.391,
+            "raw_value": 2.197
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.269,
+            "raw_value": 6.139
+          },
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": 1.183,
+            "raw_value": 9.097
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.2327
+          },
+          {
+            "host": "149.171.126.8",
+            "norm_weight": 0.2294
+          },
+          {
+            "host": "149.171.126.5",
+            "norm_weight": 0.1544
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.8",
+            "norm_weight": 0.2327
+          },
+          {
+            "host": "59.166.0.2",
+            "norm_weight": 0.2064
+          },
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.1754
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-006",
+    "priority_score": 1.754,
+    "start_s": 30652.54,
+    "end_s": 30652.54,
+    "num_alerts": 3,
+    "max_chain_depth": 0,
+    "involved_hosts": [
+      "149.171.126.7",
+      "59.166.0.0"
+    ],
+    "true_malicious_alerts": 0,
+    "hops": [
+      {
+        "flow_index": 16468,
+        "timestamp_s": 30652.54,
+        "src_ip": "59.166.0.0",
+        "dst_ip": "149.171.126.7",
+        "dst_port": 21,
+        "score": 0.6014,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": -2.95,
+            "raw_value": 2.303
+          },
+          {
+            "feature": "edge.log_in_pkts",
+            "z_deviation": -1.714,
+            "raw_value": 0.693
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.705,
+            "raw_value": 0.2
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.309,
+            "raw_value": 3.942
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.144,
+            "raw_value": 8.304
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.7057
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.0",
+            "norm_weight": 0.7057
+          }
+        ]
+      },
+      {
+        "flow_index": 16469,
+        "timestamp_s": 30652.54,
+        "src_ip": "59.166.0.0",
+        "dst_ip": "149.171.126.7",
+        "dst_port": 21,
+        "score": 0.607,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.705,
+            "raw_value": 0.2
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.272,
+            "raw_value": 8.05
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.094,
+            "raw_value": 4.124
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": -0.963,
+            "raw_value": 5.568
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.7057
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.0",
+            "norm_weight": 0.7057
+          }
+        ]
+      },
+      {
+        "flow_index": 16470,
+        "timestamp_s": 30652.54,
+        "src_ip": "59.166.0.0",
+        "dst_ip": "149.171.126.7",
+        "dst_port": 21,
+        "score": 0.546,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.705,
+            "raw_value": 0.2
+          },
+          {
+            "feature": "edge.log_rate",
+            "z_deviation": -1.472,
+            "raw_value": 7.652
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": -1.081,
+            "raw_value": 4.136
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.7057
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.0",
+            "norm_weight": 0.7057
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-007",
+    "priority_score": 1.478,
+    "start_s": 35397.12,
+    "end_s": 35397.12,
+    "num_alerts": 1,
+    "max_chain_depth": 1,
+    "involved_hosts": [
+      "149.171.126.2",
+      "59.166.0.5"
+    ],
+    "true_malicious_alerts": 0,
+    "hops": [
+      {
+        "flow_index": 18390,
+        "timestamp_s": 35397.12,
+        "src_ip": "59.166.0.5",
+        "dst_ip": "149.171.126.2",
+        "dst_port": 25974,
+        "score": 0.478,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 1,
+        "top_deviating_features": [
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.945,
+            "raw_value": 12.554
+          },
+          {
+            "feature": "src.log_bytes_var",
+            "z_deviation": 1.287,
+            "raw_value": 26.168
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.269,
+            "raw_value": 6.139
+          },
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": 1.183,
+            "raw_value": 9.097
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.2",
+            "norm_weight": 0.3778
+          },
+          {
+            "host": "149.171.126.6",
+            "norm_weight": 0.1302
+          },
+          {
+            "host": "149.171.126.1",
+            "norm_weight": 0.1228
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.5",
+            "norm_weight": 0.3778
+          },
+          {
+            "host": "59.166.0.0",
+            "norm_weight": 0.1594
+          },
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.1164
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-008",
+    "priority_score": 0.988,
+    "start_s": 35395.18,
+    "end_s": 35395.18,
+    "num_alerts": 1,
+    "max_chain_depth": 0,
+    "involved_hosts": [
+      "149.171.126.5",
+      "59.166.0.7"
+    ],
+    "true_malicious_alerts": 0,
+    "hops": [
+      {
+        "flow_index": 18338,
+        "timestamp_s": 35395.18,
+        "src_ip": "59.166.0.7",
+        "dst_ip": "149.171.126.5",
+        "dst_port": 25974,
+        "score": 0.9879,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.269,
+            "raw_value": 6.139
+          },
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": 1.183,
+            "raw_value": 9.097
+          },
+          {
+            "feature": "src.log_bytes_mean",
+            "z_deviation": 1.155,
+            "raw_value": 11.209
+          },
+          {
+            "feature": "src.log_bytes_var",
+            "z_deviation": 0.969,
+            "raw_value": 24.128
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.5",
+            "norm_weight": 0.2781
+          },
+          {
+            "host": "149.171.126.7",
+            "norm_weight": 0.1754
+          },
+          {
+            "host": "149.171.126.9",
+            "norm_weight": 0.1305
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.7",
+            "norm_weight": 0.2781
+          },
+          {
+            "host": "59.166.0.8",
+            "norm_weight": 0.1544
+          },
+          {
+            "host": "59.166.0.3",
+            "norm_weight": 0.141
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-009",
+    "priority_score": 0.965,
+    "start_s": 35395.46,
+    "end_s": 35395.46,
+    "num_alerts": 1,
+    "max_chain_depth": 0,
+    "involved_hosts": [
+      "149.171.126.8",
+      "59.166.0.1"
+    ],
+    "true_malicious_alerts": 0,
+    "hops": [
+      {
+        "flow_index": 18346,
+        "timestamp_s": 35395.46,
+        "src_ip": "59.166.0.1",
+        "dst_ip": "149.171.126.8",
+        "dst_port": 80,
+        "score": 0.9645,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": -1.224,
+            "raw_value": 0.333
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": -1.05,
+            "raw_value": 0.0
+          },
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.009,
+            "raw_value": 5.917
+          },
+          {
+            "feature": "edge.log_duration",
+            "z_deviation": 0.935,
+            "raw_value": 0.697
+          },
+          {
+            "feature": "edge.n_tcp_flags",
+            "z_deviation": 0.826,
+            "raw_value": 4.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.8",
+            "norm_weight": 0.1932
+          },
+          {
+            "host": "149.171.126.4",
+            "norm_weight": 0.1869
+          },
+          {
+            "host": "149.171.126.1",
+            "norm_weight": 0.1456
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.8",
+            "norm_weight": 0.2294
+          },
+          {
+            "host": "59.166.0.1",
+            "norm_weight": 0.1932
+          },
+          {
+            "host": "59.166.0.0",
+            "norm_weight": 0.1929
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-010",
+    "priority_score": 0.96,
+    "start_s": 34788.01,
+    "end_s": 34788.01,
+    "num_alerts": 1,
+    "max_chain_depth": 0,
+    "involved_hosts": [
+      "149.171.126.0",
+      "59.166.0.2"
+    ],
+    "true_malicious_alerts": 0,
+    "hops": [
+      {
+        "flow_index": 17970,
+        "timestamp_s": 34788.01,
+        "src_ip": "59.166.0.2",
+        "dst_ip": "149.171.126.0",
+        "dst_port": 18583,
+        "score": 0.9601,
+        "true_label": 0,
+        "attack_type": "Benign",
+        "chain_depth": 0,
+        "top_deviating_features": [
+          {
+            "feature": "edge.log_pkt_size",
+            "z_deviation": 1.269,
+            "raw_value": 6.139
+          },
+          {
+            "feature": "edge.log_in_bytes",
+            "z_deviation": 1.183,
+            "raw_value": 9.097
+          },
+          {
+            "feature": "src.fail_ratio",
+            "z_deviation": 1.182,
+            "raw_value": 1.0
+          },
+          {
+            "feature": "edge.is_new_pair",
+            "z_deviation": 0.954,
+            "raw_value": 1.0
+          },
+          {
+            "feature": "src.log_in_deg",
+            "z_deviation": -0.936,
+            "raw_value": 0.0
+          }
+        ],
+        "src_top_neighbors": [
+          {
+            "host": "149.171.126.0",
+            "norm_weight": 0.3015
+          },
+          {
+            "host": "149.171.126.9",
+            "norm_weight": 0.1176
+          }
+        ],
+        "dst_top_neighbors": [
+          {
+            "host": "59.166.0.2",
+            "norm_weight": 0.3015
+          },
+          {
+            "host": "59.166.0.8",
+            "norm_weight": 0.2801
+          },
+          {
+            "host": "59.166.0.9",
+            "norm_weight": 0.0981
+          }
+        ]
+      }
+    ]
+  }
+]

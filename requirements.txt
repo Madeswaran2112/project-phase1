@@ -1,0 +1,14 @@
+torch>=2.0.0
+torch-geometric>=2.4.0
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+streamlit>=1.35.0
+plotly>=5.20.0
+networkx>=3.2.0
+pyvis>=0.3.2
+pyarrow>=15.0.0
+# Optional (script falls back to HistGradientBoostingClassifier if absent):
+# xgboost>=2.0.0

@@ -1,0 +1,18 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Auto-generated PyVis runtime assets & HTML
+lib/
+network_graph.html
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db
+
+# Large NetFlow archives / raw datasets (keep dataset/ outside Main)
+*.zip
+NF-*.csv
+NetFlow_*.csv
